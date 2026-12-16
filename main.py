@@ -15,8 +15,11 @@ Steps:
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # Gate: entry.txt must be 1-600 characters of UTF-8 text.
+    assert 1 <= len(RECIPE) <= 600
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(RECIPE)
 
 
